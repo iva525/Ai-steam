@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Style UI</title>
+  <style>
+    :root{
+      --bg:#1b2838;
+      --bg2:#171a21;
+      --panel:#2a475e;
+      --panel2:#324a63;
+      --text:#c7d5e0;
+      --muted:#8f98a0;
+      --accent:#66c0f4;
+      --accent2:#4a90c2;
+      --green:#5c7e10;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 12px 30px rgba(0,0,0,.35);
+      --radius:10px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,var(--bg2),var(--bg));
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    .topbar{
+      background:var(--bg2);
+      border-bottom:1px solid var(--border);
+      padding:14px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:.5px;
+      color:#fff;
+    }
+
+    .brand .dot{
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(102,192,244,.15);
+    }
+
+    nav{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      font-size:14px;
+      opacity:.9;
+    }
+
+    nav a:hover{color:#fff}
+
+    .hero{
+      max-width:1200px;
+      margin:0 auto;
+      padding:40px 24px 24px;
+      display:grid;
+      grid-template-columns:1.4fr .9fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .banner, .login-card, .panel{
+      background:linear-gradient(180deg,var(--panel2),var(--panel));
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+
+    .banner{
+      min-height:360px;
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .banner::before{
+      content:"";
+      position:absolute;
+      inset:auto -80px -80px auto;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(102,192,244,.35), transparent 70%);
+      filter:blur(10px);
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(92,126,16,.9);
+      color:#e6f2c6;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      margin-bottom:18px;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:42px;
+      line-height:1.05;
+      color:#fff;
+      max-width:10ch;
+    }
+
+    .banner p{
+      max-width:560px;
+      color:var(--muted);
+      line-height:1.7;
+      margin:0 0 22px;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      border-radius:8px;
+      padding:12px 18px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn.primary{
+      background:var(--accent);
+      color:#0b1b24;
+    }
+
+    .btn.secondary{
+      background:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    .login-card{
+      padding:24px;
+    }
+
+    .login-card h2{
+      margin:0 0 10px;
+      color:#fff;
+    }
+
+    .login-card p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .field{
+      margin-bottom:14px;
+    }
+
+    label{
+      display:block;
+      font-size:13px;
+      margin-bottom:6px;
+      color:#dfe9f1;
+    }
+
+    input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      background:#0f141b;
+      color:#fff;
+      outline:none;
+    }
+
+    input:focus{
+      border-color:var(--accent);
+    }
+
+    .login-btn{
+      width:100%;
+      margin-top:8px;
+      background:var(--green);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      padding:12px 14px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .grid{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 24px 40px;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .panel{
+      padding:18px;
+    }
+
+    .panel h3{
+      margin:0 0 8px;
+      color:#fff;
+    }
+
+    .panel p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .footer{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 24px 28px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width:900px){
+      .hero, .grid{grid-template-columns:1fr}
+      h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>STEAM STYLE</span>
+    </div>
+    <nav>
+      <a href="#">Магазин</a>
+      <a href="#">Библиотека</a>
+      <a href="#">Сообщество</a>
+      <a href="#">Поддержка</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="banner">
+        <span class="badge">Новая подборка</span>
+        <h1>Играй. Покупай. Общайся.</h1>
+        <p>
+          Это HTML-шаблон в стиле Steam: тёмная тема, навигация, hero-блок и форма входа.
+          Можно легко заменить текст, картинки и кнопки под твой проект.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#">Открыть магазин</a>
+          <a class="btn secondary" href="#">Посмотреть библиотеку</a>
+        </div>
+      </div>
+
+      <aside class="login-card">
+        <h2>Вход</h2>
+        <p>Введите данные, чтобы показать карточку авторизации в стиле Steam.</p>
+        <div class="field">
+          <label for="login">Логин</label>
+          <input id="login" type="text" placeholder="username" />
+        </div>
+        <div class="field">
+          <label for="pass">Пароль</label>
+          <input id="pass" type="password" placeholder="••••••••" />
+        </div>
+        <button class="login-btn">Войти</button>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>Библиотека</h3>
+        <p>Карточка для списка игр, статистики или последних запусков.</p>
+      </article>
+      <article class="panel">
+        <h3>Акции</h3>
+        <p>Подходит для блока скидок, баннеров и рекламных предложений.</p>
+      </article>
+      <article class="panel">
+        <h3>Друзья</h3>
+        <p>Можно превратить в список друзей, онлайна и активности.</p>
+      </article>
+    </section>
+
+    <div class="footer">
+      Дизайн вдохновлён общей эстетикой Steam; для точной идентичности можно добавить фон, иконки и игровые карточки [web:2][web:8].
+    </div>
+  </main>
+</body>
+</html>
