@@ -3,88 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Steam Style UI</title>
+  <title>Steam Style</title>
   <style>
-    body{
-      margin:0;
-      font-family:Arial, sans-serif;
-      background:#1b2838;
-      color:#c7d5e0;
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1b2838;
+      color: #c7d5e0;
     }
-    .topbar{
-      background:#171a21;
-      padding:14px 24px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
+    .topbar {
+      background: #171a21;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
-    .brand{color:#fff;font-weight:700}
-    nav a{
-      color:#c7d5e0;
-      text-decoration:none;
-      margin-left:16px;
+    .brand {
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      gap: 12px;
     }
-    .hero{
-      max-width:1100px;
-      margin:40px auto;
-      padding:24px;
-      display:grid;
-      grid-template-columns:1.4fr .9fr;
-      gap:20px;
+    nav a {
+      color: #c7d5e0;
+      text-decoration: none;
+      margin-left: 16px;
     }
-    .banner,.login-card,.panel{
-      background:#2a475e;
-      border-radius:12px;
-      padding:24px;
+    nav a:hover { color: #fff; }
+    .hero {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap: 20px;
     }
-    .btn,.login-btn,.close-btn{
-      border:none;
-      border-radius:8px;
-      padding:12px 16px;
-      cursor:pointer;
-      font-weight:700;
+    .banner, .login-card, .panel {
+      background: linear-gradient(180deg, #324a63, #2a475e);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.08);
     }
-    .btn.primary{background:#66c0f4;color:#0b1b24}
-    .btn.secondary{background:#3b5c74;color:#fff}
-    .login-btn{width:100%;background:#5c7e10;color:#fff}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}
-    input{
-      width:100%;
-      margin-bottom:12px;
-      padding:10px;
-      border-radius:8px;
-      border:none;
-      background:#0f141b;
-      color:#fff;
+    h1 {
+      margin: 0 0 12px;
+      font-size: 42px;
+      color: #fff;
     }
-    .grid{
-      max-width:1100px;
-      margin:0 auto;
-      padding:0 24px 40px;
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:16px;
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
     }
-    .panel{cursor:pointer}
-    .modal{
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.65);
-      display:none;
-      align-items:center;
-      justify-content:center;
-      padding:20px;
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 700;
     }
-    .modal.show{display:flex}
-    .modal-box{
-      background:#1f2d3d;
-      padding:24px;
-      border-radius:14px;
-      max-width:520px;
-      width:100%;
+    .btn.primary {
+      background: #66c0f4;
+      color: #0b1b24;
     }
-    @media (max-width:900px){
-      .hero,.grid{grid-template-columns:1fr}
+    .btn.secondary {
+      background: #3b5c74;
+      color: #fff;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      background: #5c7e10;
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      font-weight: 700;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #0f141b;
+      color: #fff;
+    }
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .panel {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 18px;
+      background: linear-gradient(180deg, #324a63, #2a475e);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .panel:hover {
+      background: linear-gradient(180deg, #395a71, #2a475e);
+    }
+    @media (max-width: 900px) {
+      .hero, .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -92,8 +120,9 @@
   <header class="topbar">
     <div class="brand">STEAM STYLE</div>
     <nav>
-      <a href="#cards">Карточки</a>
-      <a href="#login">Вход</a>
+      <a href="https://store.steampowered.com/" target="_blank">Магазин</a>
+      <a href="https://steamcommunity.com/" target="_blank">Сообщество</a>
+      <a href="https://help.steampowered.com/" target="_blank">Поддержка</a>
     </nav>
   </header>
 
@@ -101,61 +130,35 @@
     <section class="hero">
       <div class="banner">
         <h1>Играй. Покупай. Общайся.</h1>
-        <p>Кнопки ниже уже подключены к JavaScript и работают.</p>
+        <p>Все кнопки — настоящие ссылки. Они ведут на реальные страницы Steam.</p>
         <div class="actions">
-          <button class="btn primary" id="openModal" type="button">Открыть окно</button>
-          <button class="btn secondary" id="scrollCards" type="button">К карточкам</button>
+          <a class="btn primary" href="https://store.steampowered.com/" target="_blank">Открыть магазин</a>
+          <a class="btn secondary" href="https://steamcommunity.com/" target="_blank">Сообщество</a>
         </div>
       </div>
 
-      <aside class="login-card" id="login">
+      <aside class="login-card">
         <h2>Вход</h2>
-        <input id="loginInput" type="text" placeholder="Логин" />
-        <input id="passInput" type="password" placeholder="Пароль" />
-        <button class="login-btn" id="loginBtn" type="button">Войти</button>
+        <input type="text" placeholder="Логин" />
+        <input type="password" placeholder="Пароль" />
+        <a class="login-btn" href="https://help.steampowered.com/" target="_blank">Перейти в поддержку</a>
       </aside>
     </section>
 
-    <section class="grid" id="cards">
-      <div class="panel">Библиотека</div>
-      <div class="panel">Акции</div>
-      <div class="panel">Друзья</div>
+    <section class="grid">
+      <a class="panel" href="https://store.steampowered.com/" target="_blank">
+        <h3>Магазин</h3>
+        <p>Переход на главную страницу магазина Steam.</p>
+      </a>
+      <a class="panel" href="https://steamcommunity.com/" target="_blank">
+        <h3>Сообщество</h3>
+        <p>Открывает сообщество Steam.</p>
+      </a>
+      <a class="panel" href="https://help.steampowered.com/" target="_blank">
+        <h3>Поддержка</h3>
+        <p>Центр поддержки Steam.</p>
+      </a>
     </section>
   </main>
-
-  <div class="modal" id="modal">
-    <div class="modal-box">
-      <h3>Окно открыто</h3>
-      <p>Это рабочая кнопка.</p>
-      <button class="close-btn" id="closeModal" type="button">Закрыть</button>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const modal = document.getElementById('modal');
-
-      document.getElementById('openModal').addEventListener('click', function () {
-        modal.classList.add('show');
-      });
-
-      document.getElementById('closeModal').addEventListener('click', function () {
-        modal.classList.remove('show');
-      });
-
-      document.getElementById('scrollCards').addEventListener('click', function () {
-        document.getElementById('cards').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      document.getElementById('loginBtn').addEventListener('click', function () {
-        const login = document.getElementById('loginInput').value.trim();
-        alert(login ? `Привет, ${login}!` : 'Введите логин');
-      });
-
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) modal.classList.remove('show');
-      });
-    });
-  </script>
 </body>
 </html>
